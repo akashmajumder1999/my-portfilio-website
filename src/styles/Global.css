@@ -1,0 +1,35 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap');
+
+:root {
+  --bg: #101312;
+  --paper: #f7f4ef;
+  --muted: #a5aaa4;
+  --line: rgba(247, 244, 239, 0.16);
+  --lime: #d8ef70;
+  --coral: #ff806d;
+  --mono: 'DM Mono', monospace;
+  --serif: 'Instrument Serif', serif;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { min-width: 320px; margin: 0; background: var(--bg); color: var(--paper); font-family: 'DM Sans', sans-serif; -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; }
+h1, h2, h3, p { margin-top: 0; }
+
+.site-shell { overflow: hidden; background: var(--bg); }
+.section-wrap { max-width: 1176px; margin: auto; padding: 130px 32px; }
+.eyebrow { margin: 0 0 25px; color: var(--lime); font: 500 11px var(--mono); letter-spacing: .1em; text-transform: uppercase; }
+.section-heading { max-width: 650px; }
+.section-heading .eyebrow { margin-bottom: 18px; }
+.section-heading h2 { max-width: 680px; margin-bottom: 18px; font-size: clamp(38px, 4.7vw, 64px); line-height: .95; letter-spacing: -.065em; font-weight: 500; }
+.section-description { max-width: 415px; color: var(--muted); font-size: 15px; line-height: 1.65; }
+.text-link { padding-bottom: 6px; border-bottom: 1px solid var(--line); color: var(--paper); font-size: 13px; transition: color .25s, border-color .25s; }
+.text-link:hover { border-color: var(--lime); color: var(--lime); }
+.arrow { display: inline-block; font-size: 17px; line-height: .7; }
+.reveal-up { animation: revealUp .8s both; }
+@keyframes revealUp { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: translateY(0); } }
+@media (max-width: 1100px) { .section-wrap { padding-right: 28px; padding-left: 28px; } }
+@media (max-width: 800px) { .section-wrap { padding: 88px 20px; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; } }
