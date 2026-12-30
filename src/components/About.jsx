@@ -11,7 +11,7 @@ function About() {
       <div className="about-grid">
         <div className="about-portrait">
           <div className="portrait-frame">
-            <img src="/profile.jpg" alt="Akash Chandra Majmder" />
+            <img src="/profile.jpg" alt="Akash Majumder, Frontend Developer" />
           </div>
           <span className="portrait-label">AK / FRONTEND DEVELOPER</span>
         </div>

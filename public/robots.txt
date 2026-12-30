@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://my-portfilio-website-phi.vercel.app/sitemap.xml
