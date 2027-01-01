@@ -61,11 +61,6 @@ function ContactForm() {
 
     const { VITE_EMAILJS_SERVICE_ID: serviceId, VITE_EMAILJS_TEMPLATE_ID: templateId, VITE_EMAILJS_PUBLIC_KEY: publicKey } = import.meta.env
     if (!serviceId || !templateId || !publicKey) {
-      console.error('[EmailJS] Missing configuration:', {
-        serviceIdConfigured: Boolean(serviceId),
-        templateIdConfigured: Boolean(templateId),
-        publicKeyConfigured: Boolean(publicKey),
-      })
       setStatus({ type: 'error', message: 'The contact form is not configured yet. Add the EmailJS credentials from .env.example.' })
       return
     }
@@ -75,6 +70,7 @@ function ContactForm() {
       await emailjs.send(serviceId, templateId, {
         from_name: form.from_name.trim(),
         from_email: form.from_email.trim(),
+        reply_to: form.from_email.trim(),
         subject: form.subject.trim(),
         message: form.message.trim(),
       }, publicKey)
@@ -84,11 +80,6 @@ function ContactForm() {
     } catch (error) {
       const errorCode = error?.status ?? 'unknown'
       const errorMessage = error?.text ?? error?.message ?? String(error)
-      console.error('[EmailJS] Send failed:', {
-        errorCode,
-        errorMessage,
-        error,
-      })
       setStatus({ type: 'error', message: `We could not send your message (${errorCode}). ${errorMessage}` })
     }
   }
